@@ -7,7 +7,7 @@
 
 WallPrint is a free, open-source web application that lets you transform your favourite images into large, printable posters. Upload an image, customize the poster dimensions, preview the result, and download a multi-page PDF ready for printing and assembly.
 
- **Live Demo:** https://hiinishant.github.io/WallPrint/
+ **Live Demo:** https://hiinishant.github.io/wallprint/
 
 ---
 
@@ -27,7 +27,7 @@ WallPrint is a free, open-source web application that lets you transform your fa
 
 ### Use WallPrint
 
-1. Open the [WallPrint website](https://hiinishant.github.io/WallPrint/).
+1. Open the [WallPrint website](https://hiinishant.github.io/wallprint/).
 2. Upload an image from your device.
 3. Configure your poster dimensions or page grid.
 4. Adjust cropping, positioning, and print settings.
@@ -117,7 +117,7 @@ You are free to use, modify, and distribute this project under the terms of the 
 ---
 
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/hiinishant">Nishant</a>
+  Made by <a href="https://github.com/hiinishant">Nishant</a>
   <br>
   <strong>WallPrint — Make your walls bigger.</strong>
 </p>
