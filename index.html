@@ -14,17 +14,18 @@
 <meta name="twitter:title" content="WallPrint – Split, Print & Scale">
 <meta name="twitter:description"
   content="Transform images into printable wall-sized posters.">
-  
+
  <link rel="icon" href="./assets/favicon.ico" sizes="any">
  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+
  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+
  <link rel="manifest" href="./assets/site.webmanifest">
 <style>
 :root{--bg:#f7f8fc;--card:#fff;--ink:#293042;--line:#e6e9f2;--coral:#f47f6b;--blue:#6f86e8;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#141720;--card:#1c202c;--ink:#e9ecf5;--line:#323849}}
 *{box-sizing:border-box}body{margin:0;background:var(--card);color:var(--ink);font:14px/1.4 "Avenir Next",Segoe UI,system-ui,sans-serif}
-/* Prevent text selection on navigation controls */
 button,
 [role="tab"],
 nav a,
@@ -80,7 +81,19 @@ form select{appearance:none;padding-right:30px;background-image:url("data:image/
 form .stepper button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:transparent;color:#777f92;font-size:17px;line-height:1}
 .stepper button:hover:not(:disabled){background:var(--bg);color:var(--coral)}
 .paper-control{display:grid;gap:5px}
-.paper-control select{width:100%}
+.paper-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.paper-card{position:relative;display:block;min-width:0;cursor:pointer}
+.paper-card input{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0}
+.paper-card-face{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:5px 6px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
+.paper-card:hover .paper-card-face{border-color:color-mix(in srgb,var(--coral) 50%,var(--line));color:var(--coral)}
+.paper-card input:checked+.paper-card-face{border-color:color-mix(in srgb,var(--coral) 32%,var(--line));background:var(--card);color:var(--coral);box-shadow:0 1px 3px #20263612}
+.paper-card input:focus-visible+.paper-card-face{outline:2px solid var(--blue);outline-offset:2px}
+.paper-preview{display:grid;place-items:center;flex:none;border:1.5px solid currentColor;border-radius:3px;font-size:7px;font-weight:800;line-height:1}
+.paper-preview.portrait{width:17px;height:25px}
+.paper-preview.landscape{width:25px;height:17px}
+.paper-copy{display:grid;gap:1px}
+.paper-copy strong{font-size:10px;font-weight:700;line-height:1.2;white-space:nowrap}
+.paper-copy small{color:#858da0;font-size:8px;line-height:1}
 .range-box{display:grid;grid-template-columns:minmax(0,1fr) 54px;align-items:center;gap:7px}
 form input[type=range]{width:100%;height:20px;margin:0;padding:0;border:0;border-radius:0;background:transparent;accent-color:var(--coral);cursor:pointer}
 form input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--coral) 0%,var(--coral) var(--range-progress,0%),color-mix(in srgb,var(--line) 85%,#858da0) var(--range-progress,0%),color-mix(in srgb,var(--line) 85%,#858da0) 100%)}
@@ -314,7 +327,10 @@ p{margin:4px 0}.strip{grid-column:1;grid-row:2;display:flex;flex-wrap:nowrap;gap
 <label class="control-label size-option" data-mode="size" hidden><span>Width (cm)</span><span class="stepper"><button type="button" data-target="width" data-step="-1" aria-label="Decrease target width">−</button><input name="width" type="number" value="90" min="1" step="1" aria-label="Target width in centimetres"><button type="button" data-target="width" data-step="1" aria-label="Increase target width">+</button></span></label>
 <label class="control-label size-option" data-mode="size" hidden><span>Height (cm)</span><span class="stepper"><button type="button" data-target="height" data-step="-1" aria-label="Decrease target height">−</button><input name="height" type="number" value="120" min="1" step="1" aria-label="Target height in centimetres"><button type="button" data-target="height" data-step="1" aria-label="Increase target height">+</button></span></label>
 </div>
-<label class="control-label paper-control"><span>Paper</span><select name="landscape" aria-label="Paper size and orientation"><option value="">A4 Portrait</option><option value="1">A4 Landscape</option></select></label>
+<div class="paper-control"><span class="control-label">Paper</span><div class="paper-options" role="radiogroup" aria-label="Paper size and orientation">
+<label class="paper-card"><input type="radio" name="landscape" value="" checked><span class="paper-card-face"><span class="paper-preview portrait" aria-hidden="true">A4</span><span class="paper-copy"><strong>A4 Portrait</strong><small>210 × 297 mm</small></span></span></label>
+<label class="paper-card"><input type="radio" name="landscape" value="1"><span class="paper-card-face"><span class="paper-preview landscape" aria-hidden="true">A4</span><span class="paper-copy"><strong>A4 Landscape</strong><small>297 × 210 mm</small></span></span></label>
+</div></div>
 <div><span class="control-kicker">Print settings</span><div class="print-grid">
 <label class="control-label"><span>Overlap (mm)</span><span class="range-box"><input type="range" id="overlap-slider" min="0" max="100" step="1" value="10" data-sync="overlap-value" aria-label="Overlap slider"><input type="number" id="overlap-value" name="overlap" value="10" min="0" max="100" data-sync="overlap-slider" aria-label="Overlap in millimetres"></span></label>
 <label class="control-label"><span>Printer margin (mm)</span><span class="range-box"><input type="range" id="margin-slider" min="0" max="30" step="1" value="10" data-sync="margin-value" aria-label="Printer margin slider"><input type="number" id="margin-value" name="margin" value="10" min="0" max="30" data-sync="margin-slider" aria-label="Printer margin in millimetres"></span></label>
