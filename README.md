@@ -1,3 +1,6 @@
+<img width="1917" height="946" alt="image" src="https://github.com/user-attachments/assets/e7c82039-8cc9-4d0a-8e75-8c96977d4918" />
+
+
 # WallPrint 
 
 **Turn any image into a giant wall poster using ordinary A4 paper.**
