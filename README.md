@@ -1,22 +1,120 @@
-# WallPrint
-Run: open `index.html` in a current Chrome, Edge, Firefox or Safari. No install or server.
-Test: `node --test test.js` (Node 18+).
+# WallPrint 
 
-- `core.js`: page layout, coordinate mapping, JPEG/PNG parsing, PDF writer.
-- `index.html`: interface, crop, room previews.
-- `room.webp`: default room preview background.
+**Turn any image into a giant wall poster using ordinary A4 paper.**
 
-Image handling: 8-bit gray/RGB JPEGs and opaque non-interlaced gray/RGB PNGs are embedded without re-encoding.
-Other images are decoded by the browser to 8-bit RGB(A) and stored with lossless Flate. That step can reduce
-16-bit depth to 8-bit, round colours in semi-transparent pixels and apply colour conversion.
-Embedded ICC profiles are not carried into the PDF, so wide-gamut colours may shift.
+WallPrint is a free, open-source web application that lets you transform your favourite images into large, printable posters. Upload an image, customize the poster dimensions, preview the result, and download a multi-page PDF ready for printing and assembly.
 
-Import rules: JPG, PNG, WebP, AVIF and HEIC/HEIF only, checked by extension and by file signature. Limits: 200 MB, 150 megapixels,
-30,000 px per side (`LIMITS` in `core.js`). Previews are downscaled to 2048 px; the PDF uses the original file.
-These checks run in the browser. If files are ever uploaded to a server, the server must check them again.
+ **Live Demo:** https://hiinishant.github.io/WallPrint/
 
-Donations: set `upiId` (and optionally `link`) at the top of `donate.js`. `qrcode.js` is qrcode-generator 1.4.4 (MIT, Kazuhiko Arase).
+---
 
-HEIC: `libheif.js` is libheif-js 1.23.7 (LGPL-3.0, see `libheif.LICENSE.txt`). Upload it with the other files.
+##  Features
 
-Not included: React/TypeScript/Vite, Web Workers, free-angle rotation, manual theme switch, saved projects.
+- **Image to Poster:** Turn any image into a large wall poster.
+- **Flexible Layouts:** Configure the number of pages across and down, or set target dimensions.
+- **A4 Printing:** Split posters into standard A4 sheets.
+- **Room Preview:** Preview how your finished poster could look on a wall.
+- **Crop & Positioning:** Adjust image fit, crop, zoom, and positioning.
+- **Print Settings:** Configure overlap and printer margins.
+- **High-Quality PDF:** Export a multi-page PDF while preserving the original image data used for printing.
+- **Multiple Formats:** Supports JPG, PNG, WebP, AVIF, and HEIC uploads, subject to browser decoding support.
+- **Privacy-Friendly:** Image processing happens directly in your browser; uploaded images are not sent to a WallPrint server.
+
+##  Getting Started
+
+### Use WallPrint
+
+1. Open the [WallPrint website](https://hiinishant.github.io/WallPrint/).
+2. Upload an image from your device.
+3. Configure your poster dimensions or page grid.
+4. Adjust cropping, positioning, and print settings.
+5. Preview your poster.
+6. Download the generated PDF.
+7. Print the pages and assemble your poster.
+
+### Run Locally
+
+**Requirements**
+- A modern web browser
+- A local development server (recommended)
+
+**Installation**
+
+```bash
+# Clone the repository
+git clone https://github.com/hiinishant/WallPrint.git
+
+# Navigate to the project directory
+cd WallPrint
+
+# Start a local server
+npx serve .
+```
+
+Open the local URL provided by the server in your browser.
+
+You can also use the Live Server extension in Visual Studio Code.
+
+##  Built With
+
+- HTML5
+- CSS3
+- JavaScript
+- Canvas API
+- PDF generation
+- libheif for HEIC/HEIF support
+
+##  Project Structure
+
+```text
+WallPrint/
+├── assets/
+├── index.html
+├── app.js
+├── core.js
+├── donate.js
+├── libheif.js
+├── libheif.LICENSE.txt
+├── qrcode.js
+├── room.webp
+├── test.js
+├── README.md
+└── LICENSE
+```
+
+##  Privacy
+
+WallPrint is designed to process images locally in your browser.
+
+Your selected images stay on your device and are not uploaded to a WallPrint backend. The application uses browser capabilities to process images and generate printable output.
+
+##  Contributing
+
+Contributions, suggestions, and bug reports are welcome!
+
+1. Fork this repository.
+2. Create a new branch for your changes.
+3. Make your improvements.
+4. Submit a pull request with a clear description.
+
+If you find a bug or have an idea for a feature, feel free to open an issue.
+
+##  Support the Project
+
+WallPrint is free and open source. If you find it useful and want to support its development, consider making a voluntary donation through the website.
+
+Every bit of support helps keep the project running and improving.
+
+##  License
+
+WallPrint is licensed under the [MIT License](LICENSE).
+
+You are free to use, modify, and distribute this project under the terms of the license.
+
+---
+
+<p align="center">
+  Made with ❤️ by <a href="https://github.com/hiinishant">Nishant</a>
+  <br>
+  <strong>WallPrint — Make your walls bigger.</strong>
+</p>
