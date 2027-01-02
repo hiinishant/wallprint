@@ -342,6 +342,22 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
   
 .strip,.strip *{touch-action:pan-x pan-y}
 
+.faq{width:min(100%,1600px);margin:48px auto 0}
+.faq h2{margin:0 0 18px}
+.faq-list{display:grid;gap:12px;align-items:start}
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.faq details[open]{border-color:var(--coral)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;font-size:15px;font-weight:650;list-style:none;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--coral);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.seo-content .faq p{margin:0;padding:0 18px 16px;border:0;font-size:14px}
+@media(min-width:800px){.faq-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.faq{margin-top:32px}.faq summary{padding:14px;font-size:14px}.seo-content .faq p{padding:0 14px 14px}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
 </style>
 
 <script type="application/ld+json">
@@ -368,7 +384,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 <main id="main-content">
 <div class="app"><section><div class="workspace-top"><div class="tabs" role="group" aria-label="Workspace view"><button type="button" data-v="tiles" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="6" height="8" rx="1"/><rect x="11" y="3" width="6" height="8" rx="1"/><path d="M3 14h14M5 17h10"/></svg><span>Sheets</span></button><button type="button" data-v="room" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 10 10 3.5l7.5 6"/><path d="M4.5 9v7.5h11V9M6.5 15v-3h7v3"/><path d="M7 10h6"/></svg><span>Room preview</span></button><button type="button" data-v="photo" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="5" width="15" height="11" rx="2"/><path d="m6 5 1-2h6l1 2"/><circle cx="10" cy="10.5" r="3"/></svg><span>My room</span></button></div><button type="button" class="donate-open donate-top"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17S2.5 12.6 2.5 7.4A3.9 3.9 0 0 1 10 5.8a3.9 3.9 0 0 1 7.5 1.6C17.5 12.6 10 17 10 17z"/></svg>Donate</button></div>
 <p id="info"></p><p id="msg" role="status">Choose an image to begin.</p>
-<div class="stage"><canvas id="c" width="1200" height="900"></canvas><div id="drop" role="button" tabindex="0"><b>☁</b><h1>WallPrint</h1><p>Drop an image here, or click to choose.<br>JPG, PNG, WebP, AVIF or HEIC, up to 200 MB. It stays on your device.</p></div><div class="room-actions" id="room-actions" hidden><button type="button" id="room-camera"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h3l1-2h6l1 2h3v10H3z"/><circle cx="10" cy="11" r="3"/></svg><span id="room-camera-label">Camera</span></button><button type="button" id="room-select"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 13V3m0 0L6 7m4-4 4 4"/><path d="M4 11v5h12v-5"/></svg>Select photo</button></div></div></section>
+<div class="stage"><canvas id="c" width="1200" height="900"></canvas><div id="drop" role="button" tabindex="0"><b>☁</b><h1>WallPrint<span class="sr"> – Split Image into A4 Pages</span></h1><p>Drop an image here, or click to choose.<br>JPG, PNG, WebP, AVIF or HEIC, up to 200 MB. It stays on your device.</p></div><div class="room-actions" id="room-actions" hidden><button type="button" id="room-camera"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h3l1-2h6l1 2h3v10H3z"/><circle cx="10" cy="11" r="3"/></svg><span id="room-camera-label">Camera</span></button><button type="button" id="room-select"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 13V3m0 0L6 7m4-4 4 4"/><path d="M4 11v5h12v-5"/></svg>Select photo</button></div></div></section>
 <form id="f">
 <div class="settings-scroll">
 <div class="histogram-card"><div class="histogram-title"><span>Image profile</span><span>RGB</span></div><canvas id="hist" width="280" height="70" aria-label="Colour histogram"></canvas></div>
@@ -439,6 +455,18 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
     <p>Preview the poster on a virtual wall or use a photo of your own room to visualise its size. When everything looks right, export a multi-page PDF ready for printing.</p>
     <p>Your images are processed locally in your browser and are not uploaded to a server. WallPrint supports JPG, PNG, WebP, AVIF and HEIC images, subject to browser compatibility.</p>
   </div>
+<div class="faq">
+  <h2>Frequently asked questions</h2>
+  <div class="faq-list">
+    <details><summary>How do I print a large image on A4 paper?</summary><p>Add your image, choose the number of pages or a target size, then download the PDF. Print it at 100% (actual size) and join the sheets.</p></details>
+    <details><summary>Is WallPrint free?</summary><p>Yes. You can create and download your poster for free. Donations are optional.</p></details>
+    <details><summary>Are my images uploaded?</summary><p>No. Your images are processed in your browser and stay on your device.</p></details>
+    <details><summary>Which images can I use?</summary><p>JPG, PNG, WebP, AVIF and HEIC files up to 200 MB, subject to browser compatibility.</p></details>
+    <details><summary>What does overlap do?</summary><p>It repeats a thin strip of the image on neighbouring sheets, so they are easier to line up and join.</p></details>
+    <details><summary>Can I see the size before printing?</summary><p>Yes. Use Room preview, or add a photo of your own room in My room.</p></details>
+  </div>
+</div>
+  
 </section>
 </main>
 <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.avif,.heic,.heif" hidden><input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.avif,.heic,.heif" hidden>
