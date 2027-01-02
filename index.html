@@ -325,9 +325,12 @@ p{margin:4px 0}.strip{grid-column:1;grid-row:2;display:flex;flex-wrap:nowrap;gap
   .seo-inner{gap:16px}
   .seo-content p{padding-top:14px;font-size:14px;line-height:1.65}
 }
-/* cancel the desktop body zoom so this text stays a normal reading size */
+
 @media(min-width:1025px) and (min-height:668px){.seo-content{zoom:.714286}}
 @media(min-width:1024px) and (max-width:1980px) and (min-height:667px) and (max-height:1080px){.seo-content{zoom:.892857}}
+
+html,body{scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 </style>
 
 <script type="application/ld+json">
@@ -447,7 +450,7 @@ p{margin:4px 0}.strip{grid-column:1;grid-row:2;display:flex;flex-wrap:nowrap;gap
   const check=()=>{
     if(touching||!down||document.activeElement?.matches('input,select'))return;
     const gate=Math.max(0,scrollY+seo.getBoundingClientRect().top-innerHeight);
-    const strength=Math.min(260,innerHeight*.35); /* raise for a harder scroll */
+    const strength=Math.min(260,innerHeight*.35);
     if(scrollY>gate+2&&scrollY<gate+strength)
       scrollTo({top:gate,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   };
