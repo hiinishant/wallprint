@@ -31,6 +31,8 @@ function update(){
     const q=f.elements.ratio.value,r=q==='img'?bmp&&(e.rot%2?ih/iw:iw/ih):+q;
     if(r&&cfg.mode==='size')cfg.height=f.height.value=+(cfg.width/r).toFixed(1);
     for(const n of ['width','height'])f[n].disabled=cfg.mode==='count';
+    document.querySelector('.ratio-options').parentElement.hidden=cfg.mode!=='size';
+    if(r)f.height.disabled=true;
     for(const n of ['cols','rows'])f[n].disabled=cfg.mode!=='count';
     L=WP.layout(cfg);e.zoom=+f.zoom.value;e.fit=!!f.fit.value;
     let t=`${(L.W/10).toFixed(1)} × ${(L.H/10).toFixed(1)} cm, ${L.cols} × ${L.rows} = ${L.tiles.length} sheets plus a guide page.`;
@@ -50,8 +52,21 @@ function draw(){
   x.clearRect(0,0,1200,900);if(!L)return;
   if(view==='tiles'){
     scale=Math.min(1160/L.W,860/L.H);const X=(1200-L.W*scale)/2,Y=(900-L.H*scale)/2;art(X,Y,scale);
-    x.strokeStyle='#1f56c4';x.lineWidth=2;x.font='20px system-ui';
-    for(const t of L.tiles){x.strokeRect(X+t.x*scale,Y+t.y*scale,t.w*scale,t.h*scale);x.fillStyle='#1f56c4';x.fillText(t.name,X+t.x*scale+6,Y+t.y*scale+22);}
+    x.save();
+  const box=t=>[X+t.x*scale,Y+t.y*scale,t.w*scale,t.h*scale];
+// dark line underneath, white dashes on top: visible on light and dark images
+  x.strokeStyle='rgba(0,0,0,.75)';x.lineWidth=4;
+  for(const t of L.tiles)x.strokeRect(...box(t));
+  x.strokeStyle='#fff';x.lineWidth=2;x.setLineDash([12,8]);
+  for(const t of L.tiles)x.strokeRect(...box(t));
+// page names on a dark tag
+  x.font='600 20px system-ui';x.textBaseline='middle';
+  for(const t of L.tiles){
+  const [bx,by]=box(t),w=x.measureText(t.name).width+12;
+  x.fillStyle='rgba(0,0,0,.75)';x.fillRect(bx+5,by+5,w,26);
+  x.fillStyle='#fff';x.fillText(t.name,bx+11,by+19);
+  }
+  x.restore();
     return;
   }
   const W=+f.wall.value||460,H=+f.wallh.value||280,pw=L.W/10,ph=L.H/10;
