@@ -1,4 +1,4 @@
- <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WallPrint – Split, Print & Scale Posters</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WallPrint – Split, Print & Scale Posters</title>
 
 <meta name="description"
   content="Turn any image into a giant wall poster. Split images into printable A4 sheets, preview your poster on a wall, and download a print-ready PDF.">
@@ -41,7 +41,7 @@ nav a,
   -webkit-touch-callout: none;
 }
 .app{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:minmax(0,1fr) 112px;height:100vh;height:100dvh}
-section{display:flex;flex-direction:column;min-height:0;padding:12px;background:var(--bg)}
+.app>section{display:flex;flex-direction:column;min-height:0;padding:12px;background:var(--bg)}
 .stage{position:relative;flex:1;min-height:0}canvas{width:100%;height:100%;object-fit:contain;touch-action:none}canvas.room-preview{object-fit:cover}
 #drop{position:absolute;inset:8px;border:2px dashed #b9c5f0;border-radius:16px;display:grid;place-content:center;justify-items:center;text-align:center;cursor:pointer;background:var(--card)}
 #drop[hidden]{display:none}#drop b{font-size:64px;color:var(--blue);font-weight:300}
@@ -261,7 +261,7 @@ p{margin:4px 0}.strip{grid-column:1;grid-row:2;display:flex;flex-wrap:nowrap;gap
 }
 @media(max-width:800px){
   .app{display:flex;flex-direction:column;height:auto}
-  section{position:sticky;top:0;z-index:5;flex:none;height:40vh;height:40dvh;padding:8px 10px 10px;box-shadow:0 4px 14px #1317241a}
+  .app>section{position:sticky;top:0;z-index:5;flex:none;height:40vh;height:40dvh;padding:8px 10px 10px;box-shadow:0 4px 14px #1317241a}
   #info,#msg{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   form{display:block;width:100%;max-height:none;overflow:visible;border:0;border-top:1px solid var(--line)}
   .settings-scroll{overflow:visible;padding:14px}
@@ -310,6 +310,24 @@ p{margin:4px 0}.strip{grid-column:1;grid-row:2;display:flex;flex-wrap:nowrap;gap
   .strip>.donate-side{display:grid;place-items:center;order:1;flex:0 0 44px;margin-left:auto;position:sticky;right:0;border-radius:10px}
   .donate-side span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;letter-spacing:.04em}
 }
+
+.seo-content{padding:56px 40px 64px;background:var(--card);color:var(--ink);border-top:1px solid var(--line)}
+.seo-inner{display:grid;gap:24px 32px;width:min(100%,1600px);margin:0 auto}
+.seo-inner>*{grid-column:span 1}
+.seo-inner>h2{grid-column:1/-1}
+@media(min-width:601px){.seo-inner{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.seo-inner{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.seo-content h2{margin:0;font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;text-wrap:balance}
+.seo-content p{margin:0;padding-top:16px;border-top:2px solid var(--line);color:color-mix(in srgb,var(--ink) 72%,var(--card));font-size:15px;line-height:1.75}
+
+@media(max-width:600px){
+  .seo-content{padding:32px 18px calc(36px + env(safe-area-inset-bottom,0px))}
+  .seo-inner{gap:16px}
+  .seo-content p{padding-top:14px;font-size:14px;line-height:1.65}
+}
+/* cancel the desktop body zoom so this text stays a normal reading size */
+@media(min-width:1025px) and (min-height:668px){.seo-content{zoom:.714286}}
+@media(min-width:1024px) and (max-width:1980px) and (min-height:667px) and (max-height:1080px){.seo-content{zoom:.892857}}
 </style>
 
 <script type="application/ld+json">
@@ -398,6 +416,15 @@ p{margin:4px 0}.strip{grid-column:1;grid-row:2;display:flex;flex-wrap:nowrap;gap
  </div>
 <button class="go" type="button" id="make" disabled>Download PDF</button></form>
 <div class="strip" id="strip"><button type="button" id="add" aria-label="Add image">+</button><button type="button" class="donate-open donate-side"><span>Donate</span></button></div></div>
+<section class="seo-content" aria-labelledby="seo-heading">
+  <div class="seo-inner">
+    <h2 id="seo-heading">Turn Any Image Into a Large Printable Poster</h2>
+    <p>WallPrint is a free online poster maker that transforms your favourite images into large posters using ordinary A4 paper. Instead of needing a large-format printer, you can split one image across multiple sheets and assemble them into a poster for your wall.</p>
+    <p>Choose how many pages you need or set your target poster dimensions. Adjust the image crop, positioning, overlap and printer margins to customise the final print.</p>
+    <p>Preview the poster on a virtual wall or use a photo of your own room to visualise its size. When everything looks right, export a multi-page PDF ready for printing.</p>
+    <p>Your images are processed locally in your browser and are not uploaded to a server. WallPrint supports JPG, PNG, WebP, AVIF and HEIC images, subject to browser compatibility.</p>
+  </div>
+</section>
 <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.avif,.heic,.heif" hidden><input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.avif,.heic,.heif" hidden>
 <div class="camera-modal" id="camera-modal" hidden><div class="camera-card" role="dialog" aria-modal="true" aria-labelledby="camera-title"><div class="camera-head"><h2 id="camera-title">Camera</h2><button type="button" id="camera-close" aria-label="Close camera">×</button></div><video id="camera-video" autoplay muted playsinline></video><p class="camera-status" id="camera-status" role="status">Requesting camera permission…</p><div class="camera-actions"><button type="button" id="camera-cancel">Cancel</button><button type="button" class="primary" id="camera-capture" disabled>Take photo</button></div></div></div>
 <dialog id="donate-box" aria-labelledby="donate-title">
@@ -412,4 +439,22 @@ p{margin:4px 0}.strip{grid-column:1;grid-row:2;display:flex;flex-wrap:nowrap;gap
 <p id="donate-note" role="status"></p>
 </dialog>
 <div id="toast" hidden><span id="toast-text"></span><button type="button" id="toast-close" aria-label="Dismiss message">×</button></div>
-<script src="core.js"></script><script src="app.js"></script><script src="qrcode.js"></script><script src="donate.js"></script></body></html>
+<script src="core.js"></script><script src="app.js"></script><script src="qrcode.js"></script><script src="donate.js"></script><script>
+
+(()=>{
+  const seo=document.querySelector('.seo-content');
+  let last=scrollY,down=false,touching=false,timer;
+  const check=()=>{
+    if(touching||!down||document.activeElement?.matches('input,select'))return;
+    const gate=Math.max(0,scrollY+seo.getBoundingClientRect().top-innerHeight);
+    const strength=Math.min(260,innerHeight*.35); /* raise for a harder scroll */
+    if(scrollY>gate+2&&scrollY<gate+strength)
+      scrollTo({top:gate,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  };
+  const later=()=>{clearTimeout(timer);timer=setTimeout(check,140)};
+  addEventListener('scroll',()=>{if(scrollY!==last)down=scrollY>last;last=scrollY;later()},{passive:true});
+  addEventListener('touchstart',()=>{touching=true},{passive:true});
+  for(const e of['touchend','touchcancel'])addEventListener(e,()=>{touching=false;later()},{passive:true});
+})();
+</script>
+</body></html>
